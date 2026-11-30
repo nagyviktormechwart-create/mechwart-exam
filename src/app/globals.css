@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+/* Exam Studio design tokens – dark-first, grafit alap, egyetlen visszafogott accent */
+@theme inline {
+  --color-canvas: #0b0b0e;
+  --color-surface: #111115;
+  --color-raised: #18181d;
+  --color-line: #24242b;
+  --color-line-strong: #32323b;
+  --color-fg: #ededf1;
+  --color-soft: #c6c6d0;
+  --color-muted: #9494a3;
+  --color-subtle: #6a6a7b;
+  --color-accent: #6d70f5;
+  --color-accent-hover: #8184f8;
+  --color-ok: #4ade80;
+  --color-bad: #f87171;
+  --color-warn: #fbbf24;
+  --font-sans: var(--font-geist-sans), "Segoe UI", system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, Consolas, monospace;
+}
+
+:root { color-scheme: dark; }
+
+@layer base {
+  html { background: var(--color-canvas); }
+  body {
+    background: var(--color-canvas);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: color-mix(in srgb, var(--color-accent) 35%, transparent); }
+  :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+  input:focus-visible, textarea:focus-visible, select:focus-visible { outline: none; }
+  summary { list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  * { scrollbar-width: thin; scrollbar-color: var(--color-line-strong) transparent; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
